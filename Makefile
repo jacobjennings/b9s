@@ -29,8 +29,9 @@ install-harness:
 	[ "$$commit" = "$$main" ] && [ -z "$$(jj diff --summary)" ] || { \
 		echo 'make install-harness: run from a clean main checkout' >&2; exit 1; \
 	}; \
-	if [ "$${HARNESS_BUILD_COMMIT:-}" != "$$commit" ]; then \
-		exec harness deploy b9s "$$commit" -- bash -c 'cd "$$1" && exec "$$2" install-harness' _ "$(CURDIR)" "$(MAKE)"; \
+	if [ "$${HARNESS_DEPLOY_COMMIT:-}" != "$$commit" ]; then \
+		test -z "$${HARNESS_DEPLOY_COMMIT:-}" || { echo "Deployment candidate changed after build admission." >&2; exit 1; }; \
+		exec harness deploy b9s "$$commit" -- env HARNESS_DEPLOY_COMMIT="$$commit" bash -c 'cd "$$1" && exec "$$2" install-harness' _ "$(CURDIR)" "$(MAKE)"; \
 	fi; \
 	dir="$(CURDIR)/.b9s/install"; \
 	mkdir -p "$$dir" "$$HOME/.local/bin"; \
