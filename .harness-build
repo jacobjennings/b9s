@@ -1,5 +1,5 @@
 {
   "host": "browser",
-  "command": "CGO_CFLAGS=-DSQLITE_ENABLE_FTS5 go build -mod=vendor -o b9s ./cmd/b9s",
+  "command": "mkdir -p .b9s/build-tmp && TMPDIR=\"$PWD/.b9s/build-tmp\" GOTMPDIR=\"$PWD/.b9s/build-tmp\" CGO_CFLAGS=-DSQLITE_ENABLE_FTS5 go build -mod=vendor -o b9s ./cmd/b9s",
   "timeout_seconds": 600
 }
