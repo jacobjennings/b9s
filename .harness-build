@@ -1,0 +1,5 @@
+{
+  "host": "browser",
+  "command": "CGO_CFLAGS=-DSQLITE_ENABLE_FTS5 go build -mod=vendor -o b9s ./cmd/b9s",
+  "timeout_seconds": 600
+}
